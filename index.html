@@ -1,0 +1,1164 @@
+মুসলিম বিডি শপ 
+
+<!DOCTYPE html>
+<html lang="bn" dir="ltr" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#047857" />
+  <title>ISLAMBD | ইসলামবিডি — International Islamic Lifestyle & Shopping Super Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ========= ৪টি প্রিমিয়াম কালার থিম + ডার্ক থিম ========= */
+    :root, [data-theme="emerald"] {
+      --primary-900: #064e3b; --primary-700: #047857; --primary-600: #059669; --primary-100: #d1fae5; --primary-50: #ecfdf5;
+      --accent: #d4af37; --bg-page: #f3f9f6; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #475569; --border: #d5e6dd;
+    }
+    [data-theme="royal-navy"] {
+      --primary-900: #0f172a; --primary-700: #1e3a8a; --primary-600: #2563eb; --primary-100: #dbeafe; --primary-50: #eff6ff;
+      --accent: #f59e0b; --bg-page: #f4f7fc; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #475569; --border: #d5e0f2;
+    }
+    [data-theme="rose-pearl"] {
+      --primary-900: #4c0519; --primary-700: #9f1239; --primary-600: #be123c; --primary-100: #ffe4e6; --primary-50: #fff1f2;
+      --accent: #d4af37; --bg-page: #fdf7f8; --bg-card: #ffffff; --text-main: #1e1b18; --text-muted: #57534e; --border: #f3d5dc;
+    }
+    [data-theme="dark"] {
+      --primary-900: #022c22; --primary-700: #047857; --primary-600: #10b981; --primary-100: #13382e; --primary-50: #0e2922;
+      --accent: #eab308; --bg-page: #06110d; --bg-card: #0c1f19; --text-main: #f1f5f9; --text-muted: #94a3b8; --border: #173b30;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background-color: var(--bg-page);
+      background-image: radial-gradient(rgba(4,120,87,0.06) 1px, transparent 1px); background-size: 22px 22px;
+      color: var(--text-main); font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: background 0.25s ease, color 0.25s ease; padding-bottom: 76px;
+    }
+    [dir="rtl"] body, .arabic-text { font-family: 'Amiri', serif; }
+    .arabic-text { direction: rtl; line-height: 2.15; }
+
+    /* Header & Navigation */
+    .app-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem;
+      padding: 0.85rem 1.2rem; background: var(--bg-card); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 45; box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .desktop-sidebar { display: none; }
+    .bottom-nav {
+      position: fixed; bottom: 0; inset-inline: 0; height: 66px; background: var(--bg-card);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; z-index: 50;
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 2px; background: transparent;
+      border: none; color: var(--text-muted); font-size: 0.72rem; cursor: pointer; font-family: inherit;
+    }
+    .nav-item.active { color: var(--primary-600); font-weight: 700; }
+    @media (min-width: 980px) {
+      body { padding-bottom: 0; padding-inline-start: 265px; }
+      .bottom-nav { display: none; }
+      .desktop-sidebar {
+        display: block; position: fixed; top: 0; inset-inline-start: 0; width: 265px; height: 100vh;
+        background: var(--bg-card); border-inline-end: 1px solid var(--border); padding: 1.1rem; overflow-y: auto;
+      }
+    }
+    .sidebar-btn {
+      display: flex; align-items: center; gap: 0.55rem; width: 100%; text-align: start; padding: 0.6rem 0.85rem;
+      margin-bottom: 0.28rem; border-radius: 10px; border: none; background: transparent; color: var(--text-main);
+      cursor: pointer; font-family: inherit; font-weight: 500; transition: 0.15s;
+    }
+    .sidebar-btn.active, .sidebar-btn:hover { background: var(--primary-100); color: var(--primary-900); font-weight: 700; }
+    [data-theme="dark"] .sidebar-btn.active, [data-theme="dark"] .sidebar-btn:hover { color: #ffffff; }
+
+    /* Cards & Grids */
+    .main-container { max-width: 1160px; margin: 0 auto; padding: 1.15rem; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 1.15rem; box-shadow: 0 10px 25px -6px rgba(0,0,0,0.06); margin-bottom: 1rem;
+    }
+    .islamic-banner {
+      background: linear-gradient(135deg, var(--primary-900), var(--primary-700));
+      color: #fff; border-radius: 22px; padding: 1.45rem; border: 1px solid rgba(212,175,55,0.45);
+    }
+    .bismillah { font-size: 1.85rem; text-align: center; color: #fde68a; margin-bottom: 0.35rem; }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 0.7rem; }
+    .feature-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 0.9rem 0.55rem; text-align: center; cursor: pointer; font-family: inherit;
+      color: var(--text-main); font-weight: 600; transition: transform 0.18s, border-color 0.18s;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.04);
+    }
+    .feature-card:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+
+    /* Buttons & Inputs */
+    .btn-primary, .btn-secondary, .btn-danger {
+      border: none; border-radius: 12px; padding: 0.62rem 1.05rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary-700), var(--primary-600)); color: #fff; }
+    .btn-secondary { background: var(--primary-50); color: var(--primary-900); border: 1px solid var(--border); }
+    [data-theme="dark"] .btn-secondary { color: #e2e8f0; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .input-field {
+      width: 100%; padding: 0.62rem 0.85rem; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-page); color: var(--text-main); font-family: inherit; margin-bottom: 0.65rem;
+    }
+    .prayer-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+      padding: 0.65rem 0.85rem; border-radius: 10px; background: var(--bg-page); margin-bottom: 0.45rem;
+    }
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ========= শপিং বড় অ্যাড ব্যানার (ডান থেকে বামে অ্যানিমেশন) ও হোমপেজ নিচের অ্যাড ========= */
+    .big-ad-banner {
+      background: linear-gradient(90deg, var(--primary-900), var(--primary-700), #b45309);
+      color: #fff; border-radius: 20px; padding: 1.5rem 1rem; margin-bottom: 1.15rem;
+      overflow: hidden; position: relative; border: 2px solid var(--accent);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.14);
+    }
+    .rtl-marquee-track {
+      display: flex; width: max-content; animation: slideRightToLeft 18s linear infinite;
+      font-size: 1.35rem; font-weight: 700; gap: 3rem; align-items: center;
+    }
+    .big-ad-banner:hover .rtl-marquee-track { animation-play-state: paused; }
+    @keyframes slideRightToLeft {
+      0% { transform: translateX(65%); }
+      100% { transform: translateX(-100%); }
+    }
+    .home-bottom-ads {
+      display: flex; gap: 0.9rem; overflow-x: auto; padding-bottom: 0.5rem; scroll-snap-type: x mandatory;
+    }
+    .ad-mini-card {
+      min-width: 230px; flex: 0 0 auto; scroll-snap-align: start;
+      background: var(--bg-card); border: 1px solid var(--accent); border-radius: 16px;
+      padding: 0.9rem; cursor: pointer; transition: transform 0.18s;
+    }
+    .ad-mini-card:hover { transform: scale(1.02); }
+    .product-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 1rem; display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; transition: 0.2s;
+    }
+    .product-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .product-thumb {
+      height: 150px; border-radius: 14px; background: var(--primary-50);
+      display: grid; place-items: center; font-size: 4rem; overflow: hidden; margin-bottom: 0.75rem;
+    }
+    .product-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; background: var(--primary-100); color: var(--primary-900); }
+
+    /* Quiz & Fireworks */
+    #fireworks-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9999; display: none; }
+    .quiz-option {
+      display: block; width: 100%; text-align: start; padding: 0.85rem 1rem; margin: 0.45rem 0;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--bg-page);
+      color: var(--text-main); cursor: pointer; font-size: 1rem; font-family: inherit;
+    }
+    .quiz-option.correct { background: #10b981; color: #fff; border-color: #059669; }
+    .quiz-option.wrong { background: #ef4444; color: #fff; border-color: #dc2626; }
+
+    /* Modal */
+    dialog.modal {
+      border: none; border-radius: 20px; padding: 1.35rem; max-width: 580px; width: 94%;
+      background: var(--bg-card); color: var(--text-main); box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+    dialog.modal::backdrop { background: rgba(0,0,0,0.6); }
+
+    .social-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-top: 0.75rem; }
+    .social-pill {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.9rem;
+      border-radius: 99px; text-decoration: none; color: #fff; font-weight: 600; font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks-canvas"></canvas>
+
+  <!-- Desktop Sidebar -->
+  <aside class="desktop-sidebar">
+    <h2 style="color:var(--primary-700); margin:0;">🕌 ISLAMBD</h2>
+    <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">ইসলামিক লাইফস্টাইল ও শপিং প্ল্যাটফর্ম</p>
+    <nav>
+      <button class="sidebar-btn active" data-route="home">🏠 হোম</button>
+      <button class="sidebar-btn" data-route="shop">🛍️ ইসলামিক শপিং (Shop)</button>
+      <button class="sidebar-btn" data-route="quran">📖 ১১৪ সূরা (অডিও ও তাফসির)</button>
+      <button class="sidebar-btn" data-route="prayer">🕌 নামাজ, কিবলা ও যাকাত</button>
+      <button class="sidebar-btn" data-route="hadith">📚 হাদিস, দোয়া ও তাসবিহ</button>
+      <button class="sidebar-btn" data-route="quiz">🎯 কুইজ (৬ ক্যাটাগরি)</button>
+      <button class="sidebar-btn" data-route="contact">💬 যোগাযোগ ও মেসেজ</button>
+      <button class="sidebar-btn" data-route="settings">⚙️ সেটিংস ও ৪টি থিম</button>
+      <button class="sidebar-btn" data-route="admin">🛡️ অ্যাডমিন কন্ট্রোল প্যানেল</button>
+    </nav>
+    <div class="social-bar" id="sidebar-socials"></div>
+  </aside>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div>
+      <strong style="font-size:1.05rem;">🕌 ISLAMBD | ইসলামবিডি</strong>
+      <div id="header-loc" style="font-size:0.76rem; color:var(--text-muted);">📍 ঢাকা, বাংলাদেশ</div>
+    </div>
+    <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
+      <input type="search" id="global-search" class="input-field" placeholder="🔍 সার্চ (পণ্য, সূরা, দোয়া)..." style="width:190px; margin:0; padding:0.35rem 0.65rem;" />
+      <select id="theme-quick-select" class="input-field" style="width:auto; margin:0; padding:0.35rem 0.5rem;" title="৪টি কালার থিম">
+        <option value="emerald">💚 এমারেল্ড</option>
+        <option value="royal-navy">💙 রয়্যাল নেভি</option>
+        <option value="rose-pearl">🌹 রোজ পার্ল</option>
+        <option value="dark">🌙 ডার্ক থিম</option>
+      </select>
+      <select id="lang-select" class="input-field" style="width:auto; margin:0; padding:0.35rem 0.5rem;">
+        <option value="bn">বাংলা</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- SEARCH -->
+    <section id="view-search" class="view-section">
+      <div class="card"><h2>🔍 অনুসন্ধান ফলাফল</h2><div id="search-results-box"></div></div>
+    </section>
+
+    <!-- HOME -->
+    <section id="view-home" class="view-section active">
+      <div class="islamic-banner">
+        <div class="arabic-text bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <h2 style="margin:0.2rem 0;" id="hero-welcome">আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ</h2>
+        <div id="date-display" style="font-size:0.9rem; opacity:0.95;">তারিখ লোড হচ্ছে...</div>
+        <div style="margin-top:0.8rem; padding:0.75rem; background:rgba(0,0,0,0.22); border-radius:14px; display:flex; justify-content:space-between; flex-wrap:wrap;">
+          <span>পরবর্তী নামাজ: <strong id="next-prayer-name">--</strong></span>
+          <strong id="next-prayer-countdown" style="color:#fde047; font-size:1.15rem;">--:--:--</strong>
+        </div>
+      </div>
+
+      <h3 style="margin-top:1.1rem;">✨ সকল প্রধান ফিচার</h3>
+      <div class="feature-grid">
+        <button class="feature-card" data-route="shop">🛍️<br/>ইসলামিক শপিং</button>
+        <button class="feature-card" data-route="quran">📖<br/>১১৪ সূরা ও অডিও</button>
+        <button class="feature-card" data-route="quiz">🎯<br/>কুইজ (৬টি তালা)</button>
+        <button class="feature-card" data-route="prayer">🕌<br/>নামাজ, কিবলা, যাকাত</button>
+        <button class="feature-card" data-route="hadith">📚<br/>হাদিস, দোয়া, তাসবিহ</button>
+        <button class="feature-card" data-route="contact">💬<br/>যোগাযোগ ও মেসেজ</button>
+        <button class="feature-card" data-route="settings">⚙️<br/>সেটিংস ও থিম</button>
+        <button class="feature-card" data-route="admin">🛡️<br/>অ্যাডমিন প্যানেল</button>
+      </div>
+
+      <div class="grid-2" style="margin-top:1rem;">
+        <div class="card"><h3>📖 আজকের কুরআনের আয়াত</h3><div id="daily-verse-box">লোড হচ্ছে...</div></div>
+        <div class="card"><h3>📊 দৈনিক ইবাদত ট্র্যাকার</h3><div id="worship-tracker-box"></div></div>
+      </div>
+
+      <!-- হোমপেজের নিচে পণ্যের অ্যাড শো (ক্লিক করলে পণ্যের ডিটেইলস বের হবে) -->
+      <div class="card" style="border-color:var(--accent);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+          <h3 style="margin:0;">🔥 স্পেশাল পণ্যের বিজ্ঞাপন ও অফার</h3>
+          <button class="btn-secondary" data-route="shop">সব পণ্য দেখুন ➡️</button>
+        </div>
+        <div id="home-bottom-ad-strip" class="home-bottom-ads"></div>
+      </div>
+    </section>
+
+    <!-- SHOPPING PAGE -->
+    <section id="view-shop" class="view-section">
+      <!-- বড় করে পেইজে অ্যাড শো (ডান থেকে বামে অ্যানিমেশন) -->
+      <div class="big-ad-banner" id="shop-big-ad-banner">
+        <div class="rtl-marquee-track" id="shop-marquee-text">
+          🌙✨ ইসলামবিডি মেগা শপিং ফেস্ট! আতর, পাঞ্জাবি, জায়নামাজ, তাসবিহ ও ইসলামিক বইয়ে ৩০% পর্যন্ত ছাড়! সারা দেশে ক্যাশ অন ডেলিভারি ও বিকাশ/নগদ/উপায়/রকেট পেমেন্ট! 🛍️🔥
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+          <h2 style="margin:0;">🛍️ ইসলামিক শপিং মল</h2>
+          <input type="search" id="shop-search" class="input-field" placeholder="পণ্য খুঁজুন..." style="width:220px; margin:0;" />
+        </div>
+        <div id="shop-product-grid" class="product-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>📦 আমার সাম্প্রতিক অর্ডারসমূহ</h3>
+        <div id="user-orders-list">কোনো অর্ডার নেই।</div>
+      </div>
+    </section>
+
+    <!-- QURAN (114 SURAHS + AUDIO + TAFSIR) -->
+    <section id="view-quran" class="view-section">
+      <div class="card">
+        <h2>📖 পবিত্র আল-কুরআন (১১৪টি সূরা অডিও ও তাফসিরসহ)</h2>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+          <select id="surah-select" class="input-field" style="flex:1; min-width:200px; margin:0;"></select>
+          <select id="reciter-select" class="input-field" style="width:auto; margin:0;">
+            <option value="ar.alafasy">মিশারী রশিদ আল-আফাসী</option>
+            <option value="ar.abdulbasitmurattal">আব্দুল বাসিত</option>
+            <option value="ar.husary">মাহমুদ আল-হুসারি</option>
+          </select>
+          <button id="play-surah-btn" class="btn-primary">▶️ অটো তিলাওয়াত শুরু</button>
+          <button id="font-inc" class="btn-secondary">অ+</button>
+          <button id="font-dec" class="btn-secondary">অ-</button>
+        </div>
+        <div id="quran-reader">সূরা লোড হচ্ছে...</div>
+      </div>
+    </section>
+
+    <!-- PRAYER, QIBLA, ZAKAT -->
+    <section id="view-prayer" class="view-section">
+      <div class="grid-2">
+        <div class="card">
+          <h2>🕌 নামাজের সময়সূচি</h2>
+          <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem; flex-wrap:wrap;">
+            <button id="gps-prayer-btn" class="btn-primary">📍 GPS লোকেশন</button>
+            <select id="school-select" class="input-field" style="width:auto; margin:0;">
+              <option value="1">হানাফি</option><option value="0">শাফেয়ী</option>
+            </select>
+          </div>
+          <div id="prayer-times-list">লোড হচ্ছে...</div>
+        </div>
+
+        <div class="card">
+          <h2>🧭 কিবলা ও 💰 যাকাত ক্যালকুলেটর</h2>
+          <button id="find-qibla-btn" class="btn-secondary">🧭 কিবলা দিক নির্ণয় করুন</button>
+          <p id="qibla-result"></p>
+          <hr style="border-color:var(--border);" />
+          <label>মোট নগদ, ব্যাংক, স্বর্ণ-রুপা ও ব্যবসা (টাকা)</label>
+          <input type="number" id="z-assets" class="input-field" value="0" />
+          <label>পরিশোধযোগ্য ঋণ (বাদ যাবে)</label>
+          <input type="number" id="z-debt" class="input-field" value="0" />
+          <label>প্রতি গ্রাম রুপার দর (নিসাব: ৬১২.৩৬ গ্রাম)</label>
+          <input type="number" id="z-silver-rate" class="input-field" value="150" />
+          <button id="calc-zakat-btn" class="btn-primary">যাকাত হিসাব</button>
+          <p id="zakat-output" style="font-weight:700;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HADITH, DUA, TASBIH -->
+    <section id="view-hadith" class="view-section">
+      <div class="grid-2">
+        <div class="card" style="text-align:center;">
+          <h2>📿 ডিজিটাল তাসবিহ</h2>
+          <div style="font-size:3.2rem; font-weight:700; color:var(--primary-600);" id="tasbih-count">0</div>
+          <div style="display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
+            <button id="tasbih-tap-btn" class="btn-primary">জিকির গণনা</button>
+            <button id="tasbih-reset-btn" class="btn-secondary">রিসেট</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>📚 বিশুদ্ধ হাদিস (সিহাহ সিত্তাহ)</h2>
+          <div style="display:flex; gap:0.4rem; margin-bottom:0.6rem;">
+            <select id="hadith-book" class="input-field" style="margin:0;">
+              <option value="bukhari">সহীহ বুখারী</option><option value="muslim">সহীহ মুসলিম</option>
+              <option value="tirmidhi">তিরমিযী</option><option value="abudawud">আবু দাউদ</option>
+            </select>
+            <input type="number" id="hadith-num" class="input-field" value="1" min="1" style="width:90px; margin:0;" />
+            <button id="hadith-go" class="btn-primary">দেখুন</button>
+          </div>
+          <div id="hadith-output">লোড হচ্ছে...</div>
+        </div>
+      </div>
+      <div class="card"><h2>🤲 প্রয়োজনীয় দোয়াসমূহ</h2><div id="dua-list"></div></div>
+    </section>
+
+    <!-- QUIZ (6 CATEGORIES LOCK/UNLOCK + 30S TIMER + FIREWORKS + MASHAALLAH / SORRY) -->
+    <section id="view-quiz" class="view-section">
+      <div class="card">
+        <h2>🎯 মেগা কুইজ চ্যালেঞ্জ (৬টি ধাপ | প্রথমটি খোলা, পরেরগুলো তালাবদ্ধ 🔒➡️🔓)</h2>
+        <p style="font-size:0.86rem; color:var(--text-muted);">⏱️ ৩০ সেকেন্ড সময় | 🎆 সঠিক উত্তরে আতশবাজি, সাউন্ড ও “মাশাআল্লাহ” | 😔 ভুলে “দুঃখিত, আপনার উত্তরটি সঠিক হয়নি” | 🔊 ইসলামিক ব্যাকগ্রাউন্ড মিউজিক</p>
+        <div id="quiz-root"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT, MESSAGE & SOCIAL LINKS -->
+    <section id="view-contact" class="view-section">
+      <div class="grid-2">
+        <div class="card">
+          <h2>💬 সরাসরি মেসেজ পাঠান</h2>
+          <input type="text" id="msg-name" class="input-field" placeholder="আপনার নাম" />
+          <input type="tel" id="msg-phone" class="input-field" placeholder="মোবাইল নাম্বার" />
+          <textarea id="msg-body" class="input-field" rows="4" placeholder="আপনার প্রশ্ন, মতামত বা অর্ডারের তথ্য লিখুন..."></textarea>
+          <button id="send-msg-btn" class="btn-primary">📩 মেসেজ পাঠান</button>
+          <p id="msg-status"></p>
+        </div>
+        <div class="card">
+          <h2>🌐 আমাদের সাথে যোগাযোগ ও সোশ্যাল মিডিয়া</h2>
+          <div id="contact-info-box"></div>
+          <div class="social-bar" id="contact-socials" style="justify-content:flex-start; margin-top:1rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="view-section">
+      <div class="card">
+        <h2>⚙️ ওয়েবসাইট সেটিংস ও ৪টি কালার থিম</h2>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem;">
+          <button class="btn-secondary theme-pick" data-t="emerald">💚 ১. ইসলামিক এমারেল্ড</button>
+          <button class="btn-secondary theme-pick" data-t="royal-navy">💙 ২. রয়্যাল নেভি ও গোল্ড</button>
+          <button class="btn-secondary theme-pick" data-t="rose-pearl">🌹 ৩. রোজ পার্ল</button>
+          <button class="btn-secondary theme-pick" data-t="dark">🌙 ৪. ডার্ক থিম</button>
+        </div>
+        <hr style="border-color:var(--border);" />
+        <h3>☁️ Supabase ক্লাউড সংযোগ (ঐচ্ছিক লাইভ ব্যাকএন্ডের জন্য)</h3>
+        <input type="text" id="sb-url-in" class="input-field" placeholder="Supabase URL (https://...supabase.co)" />
+        <input type="text" id="sb-key-in" class="input-field" placeholder="Supabase Anon Key" />
+        <button id="save-sb-btn" class="btn-primary">সংরক্ষণ করুন</button>
+      </div>
+    </section>
+
+    <!-- STRONG ADMIN CONTROL PANEL (ALL-TIME UPDATE) -->
+    <section id="view-admin" class="view-section">
+      <div id="admin-login-box" class="card" style="max-width:440px; margin:1.5rem auto;">
+        <h2>🛡️ স্ট্রং অ্যাডমিন কন্ট্রোল প্যানেল</h2>
+        <p style="font-size:0.84rem; color:var(--text-muted);">ডিফল্ট পিন: <code>islambd2026</code> (সেটিংস থেকে পরিবর্তন করতে পারবেন; লাইভ প্রোডাকশনে Supabase RLS ব্যবহার করুন)</p>
+        <input type="password" id="admin-pin-in" class="input-field" placeholder="অ্যাডমিন পাসওয়ার্ড দিন" />
+        <button id="admin-unlock-btn" class="btn-primary" style="width:100%;">🔓 অ্যাডমিন প্যানেলে প্রবেশ করুন</button>
+        <p id="admin-auth-err" style="color:#dc2626;"></p>
+      </div>
+
+      <div id="admin-dashboard" style="display:none;">
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <h2 style="margin:0;">🛡️ অ্যাডমিন কন্ট্রোল সেন্টার</h2>
+          <button id="admin-lock-btn" class="btn-danger">🔒 লক/লগআউট</button>
+        </div>
+
+        <div class="feature-grid" style="margin-bottom:1rem;">
+          <button class="feature-card adm-tab" data-atab="stats">📊 ড্যাশবোর্ড</button>
+          <button class="feature-card adm-tab" data-atab="products">🛍️ পণ্য আপডেট</button>
+          <button class="feature-card adm-tab" data-atab="orders">📦 অর্ডার ও পেমেন্ট</button>
+          <button class="feature-card adm-tab" data-atab="ads">📢 বড় অ্যাড ও সোশ্যাল</button>
+          <button class="feature-card adm-tab" data-atab="quiz">🎯 কুইজ ১০০x৬</button>
+          <button class="feature-card adm-tab" data-atab="messages">💬 মেসেজ ইনবক্স</button>
+          <button class="feature-card adm-tab" data-atab="backup">💾 ব্যাকআপ/রিস্টোর</button>
+        </div>
+        <div id="admin-tab-body" class="card"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-route="home">🏠<span>হোম</span></button>
+    <button class="nav-item" data-route="shop">🛍️<span>শপিং</span></button>
+    <button class="nav-item" data-route="quran">📖<span>কুরআন</span></button>
+    <button class="nav-item" data-route="quiz">🎯<span>কুইজ</span></button>
+    <button class="nav-item" data-route="contact">💬<span>মেসেজ</span></button>
+    <button class="nav-item" data-route="admin">🛡️<span>অ্যাডমিন</span></button>
+  </nav>
+
+  <!-- PRODUCT DETAILS & CHECKOUT MODAL -->
+  <dialog id="product-modal" class="modal">
+    <div id="modal-product-detail"></div>
+  </dialog>
+
+  <script type="module">
+    // ================= HELPERS & BANGLADESH 8 DIVISIONS + 64 DISTRICTS =================
+    const el = (t, c = '', x = '') => { const n = document.createElement(t); if (c) n.className = c; if (x !== '') n.textContent = x; return n; };
+    const isSafeUrl = (u) => { try { const p = new URL(u, location.origin); return p.protocol === 'https:' || p.protocol === 'http:'; } catch { return false; } };
+
+    const BD_DIVISIONS = {
+      "ঢাকা": ["ঢাকা","গাজীপুর","নারায়ণগঞ্জ","নরসিংদী","মুন্সীগঞ্জ","মানিকগঞ্জ","টাঙ্গাইল","কিশোরগঞ্জ","ফরিদপুর","গোপালগঞ্জ","মাদারীপুর","রাজবাড়ী","শরীয়তপুর"],
+      "চট্টগ্রাম": ["চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ব্রাহ্মণবাড়িয়া","চাঁদপুর","নোয়াখালী","ফেনী","লক্ষ্মীপুর","রাঙ্গামাটি","বান্দরবান","খাগড়াছড়ি"],
+      "রাজশাহী": ["রাজশাহী","বগুড়া","পাবনা","সিরাজগঞ্জ","নাটোর","নওগাঁ","চাঁপাইনবাবগঞ্জ","জয়পুরহাট"],
+      "খুলনা": ["খুলনা","যশোর","সাতক্ষীরা","বাগেরহাট","কুষ্টিয়া","ঝিনাইদহ","মাগুরা","নড়াইল","চুয়াডাঙ্গা","মেহেরপুর"],
+      "বরিশাল": ["বরিশাল","পটুয়াখালী","ভোলা","পিরোজপুর","ঝালকাঠি","বরগুনা"],
+      "সিলেট": ["সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ"],
+      "রংপুর": ["রংপুর","দিনাজপুর","কুড়িগ্রাম","গাইবান্ধা","নীলফামারী","লালমনিরহাট","পঞ্চগড়","ঠাকুরগাঁও"],
+      "ময়মনসিংহ": ["ময়মনসিংহ","জামালপুর","নেত্রকোনা","শেরপুর"]
+    };
+
+    // ================= PERSISTENT STORE (ALL-TIME UPDATE BY ADMIN) =================
+    const DEFAULT_SETTINGS = {
+      adText: "🌙✨ ইসলামবিডি মেগা শপিং ফেস্ট! প্রিমিয়াম আতর, তুর্কি জায়নামাজ, পাঞ্জাবি ও আল-কুরআন সেটে ৩০% পর্যন্ত ছাড়! ক্যাশ অন ডেলিভারি ও বিকাশ/নগদ/উপায়/রকেট পেমেন্ট চালু! 🛍️🔥",
+      whatsapp: "https://wa.me/8801700000000",
+      facebook: "https://facebook.com",
+      youtube: "https://youtube.com",
+      phone: "+8801700-000000",
+      email: "support@islambd.com",
+      bkash: "01700-000000 (বিকাশ পার্সোনাল/মার্চেন্ট)",
+      nagad: "01700-000000 (নগদ)",
+      upay: "01700-000000 (উপায়)",
+      rocket: "01700-000000-0 (রকেট)",
+      adminPass: "islambd2026"
+    };
+
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: "রয়্যাল আল-উদ প্রিমিয়াম আতর (১২ মি.লি.)", cat: "আতর ও সুগন্ধি", price: 650, oldPrice: 900, icon: "🧴", img: "", stock: 45, desc: "১০০% অ্যালকোহলমুক্ত দীর্ঘস্থায়ী অরিজিনাল আরবিয়ান উদ আতর। নামাজ ও যেকোনো অনুষ্ঠানে ব্যবহারের উপযোগী।" },
+      { id: 2, name: "তুর্কি ভেলভেট জায়নামাজ (গোল্ডেন ডিজাইন)", cat: "জায়নামাজ", price: 950, oldPrice: 1300, icon: "🕌", img: "", stock: 30, desc: "নরম ও আরামদায়ক প্রিমিয়াম তুর্কি জায়নামাজ। উপহার দেওয়ার জন্য চমৎকার প্যাকেজিংসহ।" },
+      { id: 3, name: "ডিজিটাল ও ক্রিস্টাল তাসবিহ গিফট বক্স", cat: "তাসবিহ", price: 420, oldPrice: 550, icon: "📿", img: "", stock: 60, desc: "আধুনিক এলইডি কাউন্টারসহ প্রিমিয়াম পাথরের তাসবিহ সেট।" },
+      { id: 4, name: "রং-ধনু হাফেজি কুরআন শরীফ (বড় সাইজ)", cat: "ইসলামিক বই", price: 780, oldPrice: 1000, icon: "📖", img: "", stock: 25, desc: "তাজবিদ রঙ-চিহ্নিত পরিষ্কার ছাপা পবিত্র কুরআন মাজীদ।" },
+      { id: 5, name: "প্রিমিয়াম কটন ইসলামিক পাঞ্জাবি", cat: "পোশাক", price: 1450, oldPrice: 1850, icon: "👘", img: "", stock: 20, desc: "গরমে আরামদায়ক ১০০% সফট সুতি কাপড়ের অভিজাত পাঞ্জাবি (M, L, XL সাইজ)।" }
+    ];
+
+    const getStore = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } };
+    const setStore = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    let SITE = { ...DEFAULT_SETTINGS, ...getStore('islambd_site_settings', {}) };
+    let PRODUCTS = getStore('islambd_products', DEFAULT_PRODUCTS);
+    let ORDERS = getStore('islambd_orders', []);
+    let MESSAGES = getStore('islambd_messages', []);
+
+    // ================= THEME & ROUTING & SOCIALS =================
+    const applyTheme = (t) => {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('islambd_theme_4', t);
+      document.getElementById('theme-quick-select').value = t;
+    };
+    applyTheme(localStorage.getItem('islambd_theme_4') || 'emerald');
+    document.getElementById('theme-quick-select').onchange = (e) => applyTheme(e.target.value);
+    document.querySelectorAll('.theme-pick').forEach((b) => b.onclick = () => applyTheme(b.getAttribute('data-t')));
+
+    const navigateTo = (r) => {
+      document.querySelectorAll('.view-section').forEach((v) => v.classList.remove('active'));
+      document.getElementById(`view-${r}`)?.classList.add('active');
+      document.querySelectorAll('[data-route]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-route') === r));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    document.querySelectorAll('[data-route]').forEach((b) => b.onclick = () => navigateTo(b.getAttribute('data-route')));
+
+    document.getElementById('lang-select').onchange = (e) => {
+      document.documentElement.lang = e.target.value;
+      document.documentElement.dir = e.target.value === 'ar' ? 'rtl' : 'ltr';
+    };
+
+    function renderSocialsAndAd() {
+      document.getElementById('shop-marquee-text').textContent = SITE.adText;
+      const links = [
+        { name: 'WhatsApp', url: SITE.whatsapp, bg: '#16a34a', ico: '💬' },
+        { name: 'Facebook', url: SITE.facebook, bg: '#1877f2', ico: '📘' },
+        { name: 'YouTube', url: SITE.youtube, bg: '#dc2626', ico: '▶️' }
+      ];
+      ['sidebar-socials', 'contact-socials'].forEach((id) => {
+        const box = document.getElementById(id); box.replaceChildren();
+        links.forEach((l) => {
+          if (!isSafeUrl(l.url)) return;
+          const a = el('a', 'social-pill', `${l.ico} ${l.name}`);
+          a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.background = l.bg;
+          box.appendChild(a);
+        });
+      });
+      document.getElementById('contact-info-box').replaceChildren(
+        el('p', '', `📞 মোবাইল: ${SITE.phone}`),
+        el('p', '', `📧 ইমেইল: ${SITE.email}`),
+        el('p', '', `💳 পেমেন্ট নম্বর: ${SITE.bkash}`)
+      );
+    }
+    renderSocialsAndAd();
+
+    // ================= SHOPPING SYSTEM (ADS + DETAILS + 64 DISTRICT CHECKOUT + BKASH/NAGAD/UPAY/ROCKET) =================
+    const pModal = document.getElementById('product-modal');
+    const pDetailBox = document.getElementById('modal-product-detail');
+
+    function renderShopAndHomeAds(filter = '') {
+      const strip = document.getElementById('home-bottom-ad-strip');
+      const grid = document.getElementById('shop-product-grid');
+      strip.replaceChildren(); grid.replaceChildren();
+
+      PRODUCTS.forEach((p) => {
+        const mini = el('div', 'ad-mini-card');
+        mini.append(
+          el('div', '', `${p.icon} ${p.cat}`),
+          el('strong', '', p.name),
+          el('div', '', `🔥 মাত্র ৳${p.price} (আগে ৳${p.oldPrice})`)
+        );
+        mini.onclick = () => openProductModal(p);
+        strip.appendChild(mini);
+      });
+
+      PRODUCTS.filter((p) => p.name.toLowerCase().includes(filter.toLowerCase()) || p.cat.toLowerCase().includes(filter.toLowerCase()))
+        .forEach((p) => {
+          const card = el('div', 'product-card');
+          const thumb = el('div', 'product-thumb');
+          if (p.img && isSafeUrl(p.img)) {
+            const im = document.createElement('img'); im.src = p.img; im.alt = p.name; thumb.appendChild(im);
+          } else thumb.textContent = p.icon || '🛍️';
+
+          const info = el('div', '');
+          info.append(
+            el('span', 'badge', p.cat),
+            el('h4', '', p.name),
+            el('p', '', `৳${p.price} (পূর্বমূল্য ৳${p.oldPrice})`)
+          );
+          const btn = el('button', 'btn-primary', '🔍 বিস্তারিত ও কিনুন');
+          card.append(thumb, info, btn);
+          card.onclick = () => openProductModal(p);
+          grid.appendChild(card);
+        });
+    }
+
+    function openProductModal(p) {
+      pDetailBox.replaceChildren();
+      const closeTop = el('button', 'btn-secondary', '✖️ বন্ধ করুন'); closeTop.style.float = 'right';
+      closeTop.onclick = () => pModal.close();
+
+      const thumb = el('div', 'product-thumb'); thumb.style.height = '180px';
+      if (p.img && isSafeUrl(p.img)) { const im = document.createElement('img'); im.src = p.img; thumb.appendChild(im); }
+      else thumb.textContent = p.icon || '🛍️';
+
+      const buyBtn = el('button', 'btn-primary', '🛒 কিনুন (Order Now)');
+      buyBtn.style.width = '100%';
+      const checkoutArea = el('div', '');
+
+      buyBtn.onclick = () => {
+        buyBtn.style.display = 'none';
+        checkoutArea.replaceChildren(el('h3', '', '📋 ডেলিভারি ও পেমেন্ট তথ্য দিন'));
+
+        const cName = Object.assign(document.createElement('input'), { className:'input-field', placeholder:'আপনার পূর্ণ নাম *' });
+        const cPhone = Object.assign(document.createElement('input'), { type:'tel', className:'input-field', placeholder:'মোবাইল নাম্বার (যেমন: 017xxxxxxxx) *' });
+
+        const divSel = document.createElement('select'); divSel.className = 'input-field';
+        divSel.appendChild(el('option', '', '-- বিভাগ নির্বাচন করুন * --'));
+        Object.keys(BD_DIVISIONS).forEach((d) => divSel.appendChild(el('option', '', d)));
+
+        const distSel = document.createElement('select'); distSel.className = 'input-field';
+        distSel.appendChild(el('option', '', '-- প্রথমে বিভাগ चुनুন (জেলা) * --'));
+        divSel.onchange = () => {
+          distSel.replaceChildren(el('option', '', '-- জেলা নির্বাচন করুন * --'));
+          (BD_DIVISIONS[divSel.value] || []).forEach((ds) => distSel.appendChild(el('option', '', ds)));
+        };
+
+        const cAddr = Object.assign(document.createElement('textarea'), { className:'input-field', rows:2, placeholder:'বিস্তারিত ঠিকানা (থানা, গ্রাম/রোড, বাসা নং) *' });
+        const cQty = Object.assign(document.createElement('input'), { type:'number', className:'input-field', value:1, min:1 });
+
+        const paySel = document.createElement('select'); paySel.className = 'input-field';
+        ['বিকাশ (bKash)', 'নগদ (Nagad)', 'উপায় (Upay)', 'রকেট (Rocket)', 'ক্যাশ অন ডেলিভারি (COD)'].forEach((pm) => paySel.appendChild(el('option', '', pm)));
+        const payInfo = el('p', '', `পেমেন্ট নম্বর: ${SITE.bkash}`);
+        payInfo.style.cssText = 'font-size:0.86rem; padding:0.5rem; background:var(--primary-50); border-radius:8px;';
+        paySel.onchange = () => {
+          const map = { 'বিকাশ (bKash)': SITE.bkash, 'নগদ (Nagad)': SITE.nagad, 'উপায় (Upay)': SITE.upay, 'রকেট (Rocket)': SITE.rocket, 'ক্যাশ অন ডেলিভারি (COD)': 'পণ্য হাতে পেয়ে টাকা পরিশোধ করবেন।' };
+          payInfo.textContent = `পেমেন্ট নির্দেশনা: ${map[paySel.value]}`;
+        };
+
+        const trxIn = Object.assign(document.createElement('input'), { className:'input-field', placeholder:'পেমেন্ট TrxID / প্রেরক নম্বর (COD হলে খালি রাখুন)' });
+        const confirmBtn = el('button', 'btn-primary', '✅ অর্ডার কনফার্ম করুন');
+        confirmBtn.style.width = '100%';
+
+        confirmBtn.onclick = () => {
+          if (!cName.value.trim() || !cPhone.value.trim() || !BD_DIVISIONS[divSel.value] || !distSel.value.trim() || distSel.value.startsWith('--') || !cAddr.value.trim()) {
+            return alert('দয়া করে নাম, মোবাইল, বিভাগ, জেলা এবং বিস্তারিত ঠিকানা সঠিকভাবে পূরণ করুন।');
+          }
+          const qty = Math.max(1, Number(cQty.value || 1));
+          const order = {
+            id: 'ORD-' + Date.now().toString().slice(-6),
+            product: p.name, qty, total: p.price * qty,
+            customer: cName.value.trim(), phone: cPhone.value.trim(),
+            division: divSel.value, district: distSel.value, address: cAddr.value.trim(),
+            payment: paySel.value, trxId: trxIn.value.trim() || 'COD',
+            status: 'Pending', date: new Date().toLocaleString('bn-BD')
+          };
+          ORDERS.unshift(order); setStore('islambd_orders', ORDERS);
+          renderUserOrders();
+          checkoutArea.replaceChildren(
+            el('h3', '', '🎉 আলহামদুলিল্লাহ! আপনার অর্ডার গৃহীত হয়েছে!'),
+            el('p', '', `অর্ডার আইডি: ${order.id} | মোট বিল: ৳${order.total}`),
+            el('p', '', `ঠিকানা: ${order.address}, ${order.district}, ${order.division}`)
+          );
+        };
+
+        checkoutArea.append(cName, cPhone, divSel, distSel, cAddr, el('label','','পরিমাণ:'), cQty, paySel, payInfo, trxIn, confirmBtn);
+      };
+
+      pDetailBox.append(closeTop, thumb, el('span', 'badge', p.cat), el('h2', '', p.name), el('h3', '', `মূল্য: ৳${p.price} (স্টক: ${p.stock}টি)`), el('p', '', p.desc), buyBtn, checkoutArea);
+      pModal.showModal();
+    }
+
+    function renderUserOrders() {
+      const bx = document.getElementById('user-orders-list'); bx.replaceChildren();
+      if (!ORDERS.length) { bx.textContent = 'এখনও কোনো অর্ডার করা হয়নি।'; return; }
+      ORDERS.slice(0, 10).forEach((o) => {
+        bx.appendChild(el('div', 'prayer-row', `${o.id} | ${o.product} (x${o.qty}) — ৳${o.total} | ${o.payment} | স্ট্যাটাস: ${o.status}`));
+      });
+    }
+    document.getElementById('shop-search').oninput = (e) => renderShopAndHomeAds(e.target.value);
+    renderShopAndHomeAds(); renderUserOrders();
+
+    // ================= 114 SURAHS QURAN SYSTEM + AUDIO + TAFSIR =================
+    let qFont = 26, qAudios = [], activeAud = null;
+    async function loadSurah(num) {
+      const box = document.getElementById('quran-reader'); box.textContent = 'সূরা ও অডিও লোড হচ্ছে...'; qAudios = [];
+      const rec = document.getElementById('reciter-select').value;
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,bn.bengali,en.sahih,${rec}`);
+        const [ar, bn, en, aud] = (await res.json()).data;
+        box.replaceChildren();
+        document.getElementById('daily-verse-box').replaceChildren(el('div', 'arabic-text', ar.ayahs[0].text), el('p', '', bn.ayahs[0].text));
+        ar.ayahs.forEach((ay, i) => {
+          const c = el('div', 'card');
+          const ae = el('div', 'arabic-text', `${ay.text} ﴿${ay.numberInSurah}﴾`); ae.style.fontSize = `${qFont}px`;
+          c.append(ae, el('p', '', `বাংলা: ${bn.ayahs[i]?.text || ''}`), el('small', '', en.ayahs[i]?.text || ''));
+          if (aud.ayahs[i]?.audio) {
+            const at = document.createElement('audio'); at.controls = true; at.preload = 'none'; at.src = aud.ayahs[i].audio; at.style.width = '100%';
+            const idx = qAudios.length; qAudios.push(at);
+            at.onplay = () => { if (activeAud && activeAud !== at) activeAud.pause(); activeAud = at; };
+            at.onended = () => { if (qAudios[idx + 1]) qAudios[idx + 1].play(); };
+            c.appendChild(at);
+          }
+          const tb = el('button', 'btn-secondary', '📘 বাংলা তাফসির'); const tf = el('p', '');
+          tb.onclick = async () => {
+            tf.textContent = 'তাফসির লোড হচ্ছে...';
+            try {
+              const tj = await (await fetch(`https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/bn-tafsir-abu-bakr-zakaria/${num}/${ay.numberInSurah}.json`)).json();
+              tf.textContent = tj.text || 'পাওয়া যায়নি';
+            } catch { tf.textContent = 'তাফসির লোড হয়নি।'; }
+          };
+          c.append(tb, tf); box.appendChild(c);
+        });
+      } catch { box.textContent = 'কুরআন লোড করতে ইন্টারনেট সংযোগ প্রয়োজন।'; }
+    }
+    (async () => {
+      const sel = document.getElementById('surah-select');
+      try {
+        const j = await (await fetch('https://api.alquran.cloud/v1/surah')).json();
+        j.data.forEach((s) => { const o = el('option', '', `${s.number}. ${s.englishName} (${s.name})`); o.value = s.number; sel.appendChild(o); });
+        loadSurah(1);
+      } catch {}
+    })();
+    document.getElementById('surah-select').onchange = (e) => loadSurah(Number(e.target.value));
+    document.getElementById('reciter-select').onchange = () => loadSurah(Number(document.getElementById('surah-select').value));
+    document.getElementById('play-surah-btn').onclick = () => qAudios[0]?.play();
+    document.getElementById('font-inc').onclick = () => { qFont = Math.min(44, qFont + 2); document.querySelectorAll('#quran-reader .arabic-text').forEach((n) => n.style.fontSize = `${qFont}px`); };
+    document.getElementById('font-dec').onclick = () => { qFont = Math.max(18, qFont - 2); document.querySelectorAll('#quran-reader .arabic-text').forEach((n) => n.style.fontSize = `${qFont}px`); };
+
+    // ================= PRAYER, QIBLA, ZAKAT, HADITH, TASBIH =================
+    let pLat = 23.8103, pLng = 90.4125, cdTimer = null;
+    async function loadPrayer() {
+      const now = new Date(), ds = `${String(now.getDate()).padStart(2,'0')}-${String(now.getMonth()+1).padStart(2,'0')}-${now.getFullYear()}`;
+      try {
+        const d = (await (await fetch(`https://api.aladhan.com/v1/timings/${ds}?latitude=${pLat}&longitude=${pLng}&method=1&school=${document.getElementById('school-select').value}`)).json()).data;
+        const t = d.timings, h = d.date.hijri;
+        document.getElementById('date-display').textContent = `📅 ${d.date.readable} | 🌙 ${h.day} ${h.month.en} ${h.year} হিজরি`;
+        const box = document.getElementById('prayer-times-list'); box.replaceChildren();
+        [['ফজর',t.Fajr],['সূর্যোদয়',t.Sunrise],['যোহর',t.Dhuhr],['আসর',t.Asr],['মাগরিব',t.Maghrib],['ইশা',t.Isha]].forEach(([n,v]) => {
+          const r = el('div','prayer-row'); r.append(el('span','',n), el('strong','',v)); box.appendChild(r);
+        });
+        clearInterval(cdTimer);
+        const w = [['ফজর',t.Fajr],['যোহর',t.Dhuhr],['আসর',t.Asr],['মাগরিব',t.Maghrib],['ইশা',t.Isha]];
+        const tick = () => {
+          const c = new Date(); let nx = null;
+          for (const [nm, tm] of w) { const [hh,mm]=tm.split(':').map(Number); const tg=new Date(c); tg.setHours(hh,mm,0,0); if(tg>c){nx={nm,tg};break;} }
+          if(!nx){const [hh,mm]=w[0][1].split(':').map(Number); const tmw=new Date(c); tmw.setDate(tmw.getDate()+1); tmw.setHours(hh,mm,0,0); nx={nm:w[0][0],tg:tmw};}
+          const df = Math.max(0, Math.floor((nx.tg-c)/1000));
+          document.getElementById('next-prayer-name').textContent = nx.nm;
+          document.getElementById('next-prayer-countdown').textContent = `${String(Math.floor(df/3600)).padStart(2,'0')}:${String(Math.floor((df%3600)/60)).padStart(2,'0')}:${String(df%60).padStart(2,'0')}`;
+        };
+        tick(); cdTimer = setInterval(tick, 1000);
+      } catch {}
+    }
+    document.getElementById('school-select').onchange = loadPrayer;
+    document.getElementById('gps-prayer-btn').onclick = () => navigator.geolocation?.getCurrentPosition((p) => { pLat=p.coords.latitude; pLng=p.coords.longitude; document.getElementById('header-loc').textContent=`📍 ${pLat.toFixed(2)}, ${pLng.toFixed(2)}`; loadPrayer(); });
+    loadPrayer();
+
+    document.getElementById('find-qibla-btn').onclick = () => navigator.geolocation?.getCurrentPosition((p) => {
+      const uLa=p.coords.latitude*Math.PI/180, uLn=p.coords.longitude*Math.PI/180, kLa=21.422487*Math.PI/180, kLn=39.826206*Math.PI/180, dL=kLn-uLn;
+      const br = ((Math.atan2(Math.sin(dL), Math.cos(uLa)*Math.tan(kLa)-Math.sin(uLa)*Math.cos(dL))*180/Math.PI)+360)%360;
+      document.getElementById('qibla-result').textContent = `🧭 কাবা শরিফের দিক: ${br.toFixed(1)}° (উত্তর থেকে ডানে)`;
+    });
+    document.getElementById('calc-zakat-btn').onclick = () => {
+      const net = Math.max(0, Number(document.getElementById('z-assets').value) - Number(document.getElementById('z-debt').value));
+      const nisab = 612.36 * Number(document.getElementById('z-silver-rate').value || 150);
+      document.getElementById('zakat-output').textContent = net >= nisab ? `✅ প্রদেয় যাকাত (২.৫%): ৳${(net*0.025).toLocaleString('bn-BD')}` : `ℹ️ নিসাব (৳${nisab.toLocaleString('bn-BD')}) পূর্ণ হয়নি।`;
+    };
+
+    let tc = Number(localStorage.getItem('islambd_tasbih') || 0); document.getElementById('tasbih-count').textContent = tc;
+    document.getElementById('tasbih-tap-btn').onclick = () => { tc++; document.getElementById('tasbih-count').textContent = tc; localStorage.setItem('islambd_tasbih', String(tc)); if(navigator.vibrate) navigator.vibrate(25); };
+    document.getElementById('tasbih-reset-btn').onclick = () => { tc = 0; document.getElementById('tasbih-count').textContent = 0; localStorage.setItem('islambd_tasbih', '0'); };
+
+    async function loadH(b = 'bukhari', n = 1) {
+      const bx = document.getElementById('hadith-output'); bx.textContent = 'লোড হচ্ছে...';
+      try {
+        const [bn, en] = await Promise.allSettled([
+          fetch(`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ben-${b}/${n}.min.json`),
+          fetch(`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-${b}/${n}.min.json`)
+        ]);
+        const bT = bn.status==='fulfilled'&&bn.value.ok ? (await bn.value.json()).hadiths?.[0]?.text : '';
+        const eT = en.status==='fulfilled'&&en.value.ok ? (await en.value.json()).hadiths?.[0]?.text : '';
+        bx.textContent = bT || eT || 'হাদিস পাওয়া যায়নি।';
+      } catch { bx.textContent = 'হাদিস লোড হয়নি।'; }
+    }
+    document.getElementById('hadith-go').onclick = () => loadH(document.getElementById('hadith-book').value, Number(document.getElementById('hadith-num').value||1));
+    loadH();
+    document.getElementById('dua-list').replaceChildren(
+      el('div','prayer-row','🤲 ঘুমানোর দোয়া: আল্লাহুম্মা বিসমিকা আমূতু ওয়া আহইয়া। (বুখারী ৬৩১৪)'),
+      el('div','prayer-row','🤲 জ্ঞান বৃদ্ধির দোয়া: রাব্বি যিদনী ইলমা। (সূরা ত্ব-হা: ১১৪)')
+    );
+
+    const wBox = document.getElementById('worship-tracker-box');
+    ['ফজর','যোহর','আসর','মাগরিব','ইশা'].forEach((w) => {
+      const l = document.createElement('label'); l.style.cssText='display:flex; gap:0.4rem; margin-bottom:0.25rem;';
+      l.append(document.createElement('input'), el('span','',w)); l.firstChild.type='checkbox'; wBox.appendChild(l);
+    });
+
+    // ================= 6-LEVEL QUIZ SYSTEM (LOCK/UNLOCK + 30S + FIREWORKS + BACKGROUND SOUND) =================
+    const QUIZ_CATS = [
+      { level:1, id:'islamic', label:'🕌 ইসলামিক কুইজ', file:'./data/quizzes/islamic.json' },
+      { level:2, id:'bangladesh', label:'🇧🇩 বাংলাদেশ কুইজ', file:'./data/quizzes/bangladesh.json' },
+      { level:3, id:'science', label:'🔬 বিজ্ঞান কুইজ', file:'./data/quizzes/science.json' },
+      { level:4, id:'history', label:'📜 ইতিহাস কুইজ', file:'./data/quizzes/history.json' },
+      { level:5, id:'fruits', label:'🍎 ফ্রুট (ফলমূল) কুইজ', file:'./data/quizzes/fruits.json' },
+      { level:6, id:'animals', label:'🦁 এনিমেল (পশুপাখি) কুইজ', file:'./data/quizzes/animals.json' }
+    ];
+    const BUILTIN_QUIZ = {
+      islamic: [
+        { q:"পবিত্র কুরআনে মোট কয়টি সূরা রয়েছে?", o:["১১০টি","১১২টি","১১৪টি","১২০টি"], a:2 },
+        { q:"ইসলামের প্রথম খলিফা কে ছিলেন?", o:["উমর (রা.)","আবু বকর (রা.)","উসমান (রা.)","আলী (রা.)"], a:1 },
+        { q:"কুরআনের সবচেয়ে বড় সূরা কোনটি?", o:["সূরা ফাতিহা","সূরা আল-বাকারা","সূরা ইয়াসিন","সূরা নিসা"], a:1 },
+        { q:"হিজরি সনের প্রথম মাসের নাম কী?", o:["সফর","মহররম","রমজান","জিলহজ্জ"], a:1 },
+        { q:"ইসলামের মূল স্তম্ভ কয়টি?", o:["৪টি","৫টি","৬টি","৭টি"], a:1 }
+      ],
+      bangladesh: [
+        { q:"বাংলাদেশের বিজয় দিবস কোন তারিখে পালিত হয়?", o:["২৬ মার্চ","২১ ফেব্রুয়ারি","১৬ ডিসেম্বর","১৭ এপ্রিল"], a:2 },
+        { q:"বাংলাদেশের জাতীয় ফুলের নাম কী?", o:["গোলাপ","সাদা শাপলা","জবা","কদম"], a:1 },
+        { q:"বাংলাদেশের দীর্ঘতম নদীর নাম কী?", o:["পদ্মা","মেঘনা","যমুনা","সুরমা"], a:1 },
+        { q:"মুক্তিযুদ্ধে বাংলাদেশকে কয়টি সেক্টরে ভাগ করা হয়েছিল?", o:["৭টি","৯টি","১১টি","১২টি"], a:2 },
+        { q:"বাংলাদেশের জাতীয় পাখি কোনটি?", o:["ময়না","টিয়া","দোয়েল","শালিক"], a:2 }
+      ],
+      science: [
+        { q:"পানির রাসায়নিক সংকেত কী?", o:["H2O2","H2O","CO2","O2"], a:1 },
+        { q:"সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?", o:["শুক্র","বুধ","মঙ্গল","পৃথিবী"], a:1 },
+        { q:"মানবদেহে মোট কয়টি হাড় রয়েছে?", o:["২০০টি","২০৬টি","২১০টি","২১২টি"], a:1 },
+        { q:"উদ্ভিদের পাতা সবুজ দেখায় কোন রঞ্জকের কারণে?", o:["হিমোগ্লোবিন","ক্লোরোফিল","মেলানিন","ক্যারোটিন"], a:1 },
+        { q:"বলের আন্তর্জাতিক (SI) একক কী?", o:["জুল","নিউটন","ওয়াট","প্যাসকেল"], a:1 }
+      ],
+      history: [
+        { q:"১৯৫২ সালের ভাষা আন্দোলন কোন তারিখে চূড়ান্ত রূপ নেয়?", o:["২১ ফেব্রুয়ারি","২৬ মার্চ","১৬ ডিসেম্বর","৭ মার্চ"], a:0 },
+        { q:"পলাশীর যুদ্ধ কত সালে সংঘটিত হয়?", o:["১৭৫৫","১৭৫৭","১৮৫৭","১৯০৫"], a:1 },
+        { q:"দ্বিতীয় বিশ্বযুদ্ধ কত সালে শেষ হয়?", o:["১৯৪৩","১৯৪৪","১৯৪৫","১৯৪৭"], a:2 },
+        { q:"জাতিসংঘ কত সালে প্রতিষ্ঠিত হয়?", o:["১৯৪২","১৯৪৫","১৯৪৮","১৯৫০"], a:1 },
+        { q:"চাঁদে পা রাখা প্রথম মানুষ কে?", o:["ইউরি গ্যাগারিন","নীল আর্মস্ট্রং","বাজ অলড্রিন","কলিন্স"], a:1 }
+      ],
+      fruits: [
+        { q:"বাংলাদেশের জাতীয় ফল কোনটি?", o:["আম","লিচু","কাঁঠাল","জাম"], a:2 },
+        { q:"কোন ফলকে 'ফলের রাজা' বলা হয়?", o:["আপেল","আম","কলা","আনারস"], a:1 },
+        { q:"লেবু ও কমলায় প্রচুর পরিমাণে কোন ভিটামিন থাকে?", o:["ভিটামিন এ","ভিটামিন বি","ভিটামিন সি","ভিটামিন ডি"], a:2 },
+        { q:"কোন ফলে পটাশিয়াম সবচেয়ে বেশি পরিমাণে পাওয়া যায়?", o:["কলা","নাশপাতি","লিচু","জামরুল"], a:0 },
+        { q:"'ব্ল্যাক ডায়মন্ড' বলা হয় কোন রঙের আপেলকে?", o:["সবুজ","গাঢ় বেগুনি-কালো","হলুদ","লাল"], a:1 }
+      ],
+      animals: [
+        { q:"বাংলাদেশের জাতীয় পশু কোনটি?", o:["সিংহ","রয়েল বেঙ্গল টাইগার","চিতাবাঘ","হাতি"], a:1 },
+        { q:"পৃথিবীর দ্রুততম স্থলচর প্রাণী কোনটি?", o:["সিংহ","চিতাবাঘ (Cheetah)","ঘোড়া","হরিণ"], a:1 },
+        { q:"পৃথিবীর সবচেয়ে বড় স্তন্যপায়ী প্রাণী কোনটি?", o:["হাতি","নীল তিমি","জিরাফ","গণ্ডার"], a:1 },
+        { q:"কোন পাখি পেছনের দিকেও উড়তে পারে?", o:["শালিক","হামিংবার্ড","ঈগল","কবুতর"], a:1 },
+        { q:"মরুভূমির জাহাজ বলা হয় কোন প্রাণীকে?", o:["ঘোড়া","উট","গাধা","ভেড়া"], a:1 }
+      ]
+    };
+
+    const qRoot = document.getElementById('quiz-root'), fwCanvas = document.getElementById('fireworks-canvas'), fwCtx = fwCanvas.getContext('2d');
+    let qS = { qs:[], lvl:null, idx:0, score:0, timer:null, left:30, pts:[], actx:null, bgTimer:null, bgOn:false };
+
+    // Web Audio Fireworks Sound + Gentle Islamic-Inspired Ambient Sound (বিনা MP3 ফাইলেও বাজবে!)
+    function getAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!qS.actx) qS.actx = new AC();
+      if (qS.actx.state === 'suspended') qS.actx.resume();
+      return qS.actx;
+    }
+    function playFireworksSound() {
+      const ctx = getAudioCtx();
+      [0, 0.14, 0.28].forEach((d) => {
+        const len = ctx.sampleRate * 0.22, buf = ctx.createBuffer(1, len, ctx.sampleRate), ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = (Math.random()*2-1) * Math.exp(-i/(ctx.sampleRate*0.05));
+        const s = ctx.createBufferSource(); s.buffer = buf;
+        const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1200;
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.45, ctx.currentTime+d); g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime+d+0.22);
+        s.connect(f); f.connect(g); g.connect(ctx.destination); s.start(ctx.currentTime+d);
+      });
+    }
+    function toggleIslamicAmbient(btn) {
+      if (qS.bgOn) {
+        clearInterval(qS.bgTimer); qS.bgOn = false; btn.textContent = '🔇 ইসলামিক ব্যাকগ্রাউন্ড সাউন্ড: বন্ধ';
+      } else {
+        qS.bgOn = true; btn.textContent = '🔊 ইসলামিক ব্যাকগ্রাউন্ড সাউন্ড: চালু';
+        const playChime = () => {
+          const ctx = getAudioCtx(), notes = [293.66, 329.63, 392.00, 440.00]; // Calm D-minor pentatonic
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = notes[Math.floor(Math.random()*notes.length)];
+          g.gain.setValueAtTime(0.001, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.4);
+          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2.2);
+          osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 2.3);
+        };
+        playChime(); qS.bgTimer = setInterval(playChime, 2400);
+      }
+    }
+    function launchFireworks() {
+      fwCanvas.width = innerWidth; fwCanvas.height = innerHeight; fwCanvas.style.display = 'block';
+      const cols = ['#10b981','#d4af37','#f59e0b','#38bdf8','#f43f5e'];
+      for (let b = 0; b < 4; b++) {
+        const cx = (0.2+Math.random()*0.6)*fwCanvas.width, cy = (0.18+Math.random()*0.35)*fwCanvas.height;
+        for (let i = 0; i < 45; i++) {
+          const a = (Math.PI*2*i)/45, sp = 2+Math.random()*5;
+          qS.pts.push({ x:cx, y:cy, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, a:1, c:cols[i%5] });
+        }
+      }
+      const step = () => {
+        fwCtx.clearRect(0,0,fwCanvas.width,fwCanvas.height); qS.pts = qS.pts.filter((p)=>p.a>0.03);
+        qS.pts.forEach((p)=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.08;p.a*=0.96;fwCtx.globalAlpha=p.a;fwCtx.fillStyle=p.c;fwCtx.beginPath();fwCtx.arc(p.x,p.y,3.5,0,Math.PI*2);fwCtx.fill();});
+        if(qS.pts.length) requestAnimationFrame(step); else fwCanvas.style.display='none';
+      };
+      step();
+    }
+
+    function renderQuizMenu() {
+      clearInterval(qS.timer); qRoot.replaceChildren();
+      const un = Math.max(1, Number(localStorage.getItem('islambd_q6_unlocked') || 1));
+      const dn = new Set(JSON.parse(localStorage.getItem('islambd_q6_done') || '[]'));
+      const sb = el('button', 'btn-secondary', qS.bgOn ? '🔊 ইসলামিক ব্যাকগ্রাউন্ড সাউন্ড: চালু' : '🔇 ইসলামিক ব্যাকগ্রাউন্ড সাউন্ড: বন্ধ');
+      sb.style.marginBottom = '0.85rem'; sb.onclick = () => toggleIslamicAmbient(sb);
+
+      const grid = el('div', 'feature-grid');
+      const customBanks = getStore('islambd_custom_quiz', {});
+
+      QUIZ_CATS.forEach((c) => {
+        const ok = c.level <= un, fin = dn.has(c.level);
+        const b = el('button', 'feature-card', `ধাপ ${c.level}\n${c.label}\n${fin ? '✅ সম্পন্ন' : ok ? '🔓 খোলা' : '🔒 তালাবদ্ধ'}`);
+        b.disabled = !ok; if (!ok) b.style.opacity = '0.52';
+        b.onclick = async () => {
+          let qs = customBanks[c.id] || null;
+          if (!qs) {
+            try { const r = await fetch(c.file); if (r.ok) qs = await r.json(); } catch {}
+          }
+          qs = (qs && qs.length ? qs : BUILTIN_QUIZ[c.id]).slice(0, 100).map((x) => ({ q: x.q||x.question_bn, o: x.o||x.options_bn, a: x.a??x.correct_index }));
+          qS.qs = qs; qS.lvl = c; qS.idx = 0; qS.score = 0; renderQuizQ();
+        };
+        grid.appendChild(b);
+      });
+      qRoot.append(sb, grid);
+    }
+
+    function renderQuizQ() {
+      clearInterval(qS.timer);
+      if (qS.idx >= qS.qs.length) {
+        const dn = new Set(JSON.parse(localStorage.getItem('islambd_q6_done') || '[]')); dn.add(qS.lvl.level);
+        localStorage.setItem('islambd_q6_done', JSON.stringify([...dn]));
+        const cur = Number(localStorage.getItem('islambd_q6_unlocked') || 1);
+        let unlockedNow = false;
+        if (qS.lvl.level >= cur && qS.lvl.level < QUIZ_CATS.length) {
+          localStorage.setItem('islambd_q6_unlocked', String(qS.lvl.level + 1)); unlockedNow = true;
+        }
+        launchFireworks(); playFireworksSound();
+        qRoot.replaceChildren(
+          el('h2', '', `🏆 ${qS.lvl.label} সম্পন্ন! স্কোর: ${qS.score}/${qS.qs.length} ✨`),
+          el('p', '', unlockedNow ? '🔓 অভিনন্দন! পরবর্তী ধাপের তালা খুলে গেছে!' : '✅ দারুণ খেলেছেন!'),
+          (() => { const b = el('button', 'btn-primary', '➡️ পরবর্তী তালায় যান'); b.onclick = renderQuizMenu; return b; })()
+        );
+        return;
+      }
+
+      const q = qS.qs[qS.idx]; qS.left = 30; qRoot.replaceChildren();
+      const top = el('div', 'prayer-row'), tEl = el('strong', '', '⏱️ ৩০ সেকেন্ড');
+      top.append(el('strong', '', `${qS.lvl.label} | প্রশ্ন ${qS.idx+1}/${qS.qs.length} | 🏆 ${qS.score}`), tEl);
+      const qH = el('h3', '', `❓ ${q.q}`), oBox = el('div', ''), fb = el('h4', '');
+
+      q.o.forEach((opt, i) => {
+        const b = el('button', 'quiz-option', `${['🅰️','🅱️','🅲','🅳'][i]} ${opt}`);
+        b.onclick = () => {
+          clearInterval(qS.timer); [...oBox.querySelectorAll('button')].forEach((x) => x.disabled = true);
+          if (i === q.a) {
+            qS.score++; b.classList.add('correct');
+            fb.style.color = '#059669';
+            fb.textContent = '🎉 মাশাআল্লাহ! আপনার উত্তরটি সঠিক হয়েছে! 🎆✨';
+            playFireworksSound(); launchFireworks();
+          } else {
+            b.classList.add('wrong');
+            fb.style.color = '#dc2626';
+            fb.textContent = `😔 দুঃখিত, আপনার উত্তরটি সঠিক হয়নি! (সঠিক উত্তর: ${q.o[q.a]})`;
+          }
+          setTimeout(() => { qS.idx++; renderQuizQ(); }, 1800);
+        };
+        oBox.appendChild(b);
+      });
+
+      qS.timer = setInterval(() => {
+        qS.left--; tEl.textContent = `⏱️ ${qS.left} সেকেন্ড`;
+        if (qS.left <= 0) {
+          clearInterval(qS.timer); [...oBox.querySelectorAll('button')].forEach((x) => x.disabled = true);
+          fb.style.color = '#dc2626';
+          fb.textContent = `⌛ সময় শেষ! 😔 দুঃখিত, আপনার উত্তরটি সঠিক হয়নি! (সঠিক: ${q.o[q.a]})`;
+          setTimeout(() => { qS.idx++; renderQuizQ(); }, 1600);
+        }
+      }, 1000);
+
+      const bk = el('button', 'btn-secondary', '⬅️ কুইজ মেনু'); bk.onclick = renderQuizMenu;
+      qRoot.append(top, qH, oBox, fb, bk);
+    }
+    renderQuizMenu();
+
+    // ================= CONTACT & MESSAGING =================
+    document.getElementById('send-msg-btn').onclick = () => {
+      const name = document.getElementById('msg-name').value.trim();
+      const phone = document.getElementById('msg-phone').value.trim();
+      const body = document.getElementById('msg-body').value.trim();
+      if (!name || !body) return alert('নাম ও মেসেজ লিখুন।');
+      MESSAGES.unshift({ id: Date.now(), name, phone, body, date: new Date().toLocaleString('bn-BD'), status: 'Unread' });
+      setStore('islambd_messages', MESSAGES);
+      document.getElementById('msg-name').value = ''; document.getElementById('msg-phone').value = ''; document.getElementById('msg-body').value = '';
+      document.getElementById('msg-status').textContent = '✅ আপনার মেসেজ সফলভাবে অ্যাডমিনের কাছে পাঠানো হয়েছে!';
+    };
+
+    // ================= GLOBAL SEARCH =================
+    document.getElementById('global-search').oninput = (e) => {
+      const q = e.target.value.trim().toLowerCase(); if (q.length < 2) return;
+      navigateTo('search'); const bx = document.getElementById('search-results-box'); bx.replaceChildren();
+      PRODUCTS.filter((p) => p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)).forEach((p) => {
+        const r = el('div', 'prayer-row'); const btn = el('button', 'btn-secondary', 'দেখুন'); btn.onclick = () => openProductModal(p);
+        r.append(el('span', '', `🛍️ পণ্য: ${p.name} (৳${p.price})`), btn); bx.appendChild(r);
+      });
+      if (!bx.children.length) bx.textContent = 'কোনো পণ্য বা তথ্য পাওয়া যায়নি।';
+    };
+
+    // ================= SETTINGS =================
+    document.getElementById('sb-url-in').value = localStorage.getItem('islambd_sb_url') || '';
+    document.getElementById('sb-key-in').value = localStorage.getItem('islambd_sb_key') || '';
+    document.getElementById('save-sb-btn').onclick = () => {
+      localStorage.setItem('islambd_sb_url', document.getElementById('sb-url-in').value.trim());
+      localStorage.setItem('islambd_sb_key', document.getElementById('sb-key-in').value.trim());
+      alert('✅ সংরক্ষিত হয়েছে!');
+    };
+
+    // ================= STRONG ADMIN CONTROL PANEL =================
+    const admLogin = document.getElementById('admin-login-box');
+    const admDash = document.getElementById('admin-dashboard');
+    const admBody = document.getElementById('admin-tab-body');
+
+    document.getElementById('admin-unlock-btn').onclick = () => {
+      const pin = document.getElementById('admin-pin-in').value;
+      if (pin === SITE.adminPass) {
+        admLogin.style.display = 'none'; admDash.style.display = 'block'; loadAdminTab('stats');
+      } else document.getElementById('admin-auth-err').textContent = '❌ ভুল পাসওয়ার্ড!';
+    };
+    document.getElementById('admin-lock-btn').onclick = () => {
+      admDash.style.display = 'none'; admLogin.style.display = 'block'; document.getElementById('admin-pin-in').value = '';
+    };
+    document.querySelectorAll('.adm-tab').forEach((b) => b.onclick = () => loadAdminTab(b.getAttribute('data-atab')));
+
+    function loadAdminTab(tab) {
+      admBody.replaceChildren();
+      if (tab === 'stats') {
+        const totalSales = ORDERS.reduce((s, o) => s + Number(o.total || 0), 0);
+        admBody.append(
+          el('h3', '', '📊 লাইভ অ্যাডমিন পরিসংখ্যান'),
+          el('p', '', `🛍️ মোট পণ্য: ${PRODUCTS.length} টি`),
+          el('p', '', `📦 মোট অর্ডার: ${ORDERS.length} টি | 💰 মোট বিক্রি: ৳${totalSales.toLocaleString('bn-BD')}`),
+          el('p', '', `💬 ইনবক্স মেসেজ: ${MESSAGES.length} টি`)
+        );
+      }
+
+      else if (tab === 'products') {
+        admBody.appendChild(el('h3', '', '🛍️ নতুন পণ্য যোগ বা মুছুন (লাইভ আপডেট)'));
+        const pn = Object.assign(document.createElement('input'), { className:'input-field', placeholder:'পণ্যের নাম *' });
+        const pc = Object.assign(document.createElement('input'), { className:'input-field', placeholder:'ক্যাটাগরি (যেমন: আতর, বই)' });
+        const pp = Object.assign(document.createElement('input'), { type:'number', className:'input-field', placeholder:'বিক্রয় মূল্য (টাকা) *' });
+        const po = Object.assign(document.createElement('input'), { type:'number', className:'input-field', placeholder:'পূর্বমূল্য (টাকা)' });
+        const pi = Object.assign(document.createElement('input'), { className:'input-field', placeholder:'ছবির URL (না দিলে ইমোজি আসবে)' });
+        const pd = Object.assign(document.createElement('textarea'), { className:'input-field', placeholder:'পণ্যের বিবরণ', rows:2 });
+        const addBtn = el('button', 'btn-primary', '➕ পণ্য পাবলিশ করুন');
+
+        addBtn.onclick = () => {
+          if (!pn.value.trim() || !pp.value) return alert('পণ্যের নাম ও দাম দিন।');
+          PRODUCTS.unshift({
+            id: Date.now(), name: pn.value.trim(), cat: pc.value.trim() || 'ইসলামিক পণ্য',
+            price: Number(pp.value), oldPrice: Number(po.value || pp.value),
+            icon: '🎁', img: pi.value.trim(), stock: 50, desc: pd.value.trim() || 'প্রিমিয়াম কোয়ালিটি পণ্য।'
+          });
+          setStore('islambd_products', PRODUCTS); renderShopAndHomeAds(); loadAdminTab('products');
+        };
+        admBody.append(pn, pc, pp, po, pi, pd, addBtn, el('hr'));
+
+        PRODUCTS.forEach((p, idx) => {
+          const r = el('div', 'prayer-row');
+          const del = el('button', 'btn-danger', '🗑️ মুছুন');
+          del.onclick = () => { PRODUCTS.splice(idx, 1); setStore('islambd_products', PRODUCTS); renderShopAndHomeAds(); loadAdminTab('products'); };
+          r.append(el('span', '', `${p.name} — ৳${p.price}`), del);
+          admBody.appendChild(r);
+        });
+      }
+
+      else if (tab === 'orders') {
+        admBody.appendChild(el('h3', '', '📦 সব অর্ডার, বিভাগ-জেলা ও পেমেন্ট (বিকাশ/নগদ/উপায়/রকেট)'));
+        if (!ORDERS.length) admBody.appendChild(el('p', '', 'এখনও কোনো অর্ডার আসেনি।'));
+        ORDERS.forEach((o) => {
+          const card = el('div', 'card');
+          const sel = document.createElement('select'); sel.className = 'input-field'; sel.style.maxWidth = '200px';
+          ['Pending', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'].forEach((st) => {
+            const opt = el('option', '', st); if (st === o.status) opt.selected = true; sel.appendChild(opt);
+          });
+          sel.onchange = () => { o.status = sel.value; setStore('islambd_orders', ORDERS); renderUserOrders(); };
+          card.append(
+            el('strong', '', `${o.id} | ${o.product} (x${o.qty}) = ৳${o.total}`),
+            el('p', '', `👤 ${o.customer} | 📞 ${o.phone}`),
+            el('p', '', `📍 ${o.address}, ${o.district}, ${o.division}`),
+            el('p', '', `💳 ${o.payment} | TrxID: ${o.trxId}`),
+            sel
+          );
+          admBody.appendChild(card);
+        });
+      }
+
+      else if (tab === 'ads') {
+        admBody.appendChild(el('h3', '', '📢 বড় শপিং অ্যাড, সোশ্যাল লিংক ও পেমেন্ট নম্বর আপডেট'));
+        const adIn = Object.assign(document.createElement('textarea'), { className:'input-field', rows:2, value: SITE.adText });
+        const waIn = Object.assign(document.createElement('input'), { className:'input-field', value: SITE.whatsapp, placeholder:'WhatsApp URL' });
+        const fbIn = Object.assign(document.createElement('input'), { className:'input-field', value: SITE.facebook, placeholder:'Facebook URL' });
+        const ytIn = Object.assign(document.createElement('input'), { className:'input-field', value: SITE.youtube, placeholder:'YouTube URL' });
+        const bkIn = Object.assign(document.createElement('input'), { className:'input-field', value: SITE.bkash, placeholder:'বিকাশ নম্বর' });
+        const ngIn = Object.assign(document.createElement('input'), { className:'input-field', value: SITE.nagad, placeholder:'নগদ নম্বর' });
+        const upIn = Object.assign(document.createElement('input'), { className:'input-field', value: SITE.upay, placeholder:'উপায় নম্বর' });
+        const rkIn = Object.assign(document.createElement('input'), { className:'input-field', value: SITE.rocket, placeholder:'রকেট নম্বর' });
+        const pwIn = Object.assign(document.createElement('input'), { className:'input-field', value: SITE.adminPass, placeholder:'নতুন অ্যাডমিন পাসওয়ার্ড' });
+
+        const sv = el('button', 'btn-primary', '💾 সব পরিবর্তন সেভ করুন');
+        sv.onclick = () => {
+          SITE = { ...SITE, adText: adIn.value, whatsapp: waIn.value, facebook: fbIn.value, youtube: ytIn.value, bkash: bkIn.value, nagad: ngIn.value, upay: upIn.value, rocket: rkIn.value, adminPass: pwIn.value || 'islambd2026' };
+          setStore('islambd_site_settings', SITE); renderSocialsAndAd();
+          alert('✅ সাথে সাথে পুরো সাইট আপডেট হয়েছে!');
+        };
+        admBody.append(el('label','','শপিং অ্যানিমেটেড অ্যাড লেখা:'), adIn, el('label','','WhatsApp/Facebook/YouTube:'), waIn, fbIn, ytIn, el('label','','বিকাশ/নগদ/উপায়/রকেট নম্বর:'), bkIn, ngIn, upIn, rkIn, el('label','','অ্যাডমিন পিন:'), pwIn, sv);
+      }
+
+      else if (tab === 'quiz') {
+        admBody.appendChild(el('h3', '', '🎯 কুইজ ব্যাংক ম্যানেজার (প্রতি ক্যাটাগরিতে ১০০টি পর্যন্ত JSON আপলোড)'));
+        const catSel = document.createElement('select'); catSel.className = 'input-field';
+        QUIZ_CATS.forEach((c) => { const o = el('option', '', c.label); o.value = c.id; catSel.appendChild(o); });
+        const fileIn = Object.assign(document.createElement('input'), { type:'file', accept:'.json', className:'input-field' });
+        const upBtn = el('button', 'btn-primary', '📤 ১০০ প্রশ্নের JSON ইমপোর্ট করুন');
+        upBtn.onclick = async () => {
+          const f = fileIn.files[0]; if (!f) return alert('JSON ফাইল নির্বাচন করুন');
+          const arr = JSON.parse(await f.text());
+          const banks = getStore('islambd_custom_quiz', {});
+          banks[catSel.value] = arr.slice(0, 100);
+          setStore('islambd_custom_quiz', banks);
+          alert(`✅ ${catSel.value}-এ ${banks[catSel.value].length}টি প্রশ্ন সেভ হয়েছে!`);
+        };
+        const resetLock = el('button', 'btn-secondary', '🔄 সব কুইজ তালা রিসেট করুন'); resetLock.style.marginInlineStart='0.5rem';
+        resetLock.onclick = () => { localStorage.removeItem('islambd_q6_unlocked'); localStorage.removeItem('islambd_q6_done'); renderQuizMenu(); alert('রিসেট হয়েছে!'); };
+        admBody.append(catSel, fileIn, upBtn, resetLock);
+      }
+
+      else if (tab === 'messages') {
+        admBody.appendChild(el('h3', '', '💬 ইউজার মেসেজ ইনবক্স'));
+        if (!MESSAGES.length) admBody.appendChild(el('p', '', 'কোনো মেসেজ নেই।'));
+        MESSAGES.forEach((m, idx) => {
+          const c = el('div', 'card');
+          const del = el('button', 'btn-secondary', 'মুছুন');
+          del.onclick = () => { MESSAGES.splice(idx, 1); setStore('islambd_messages', MESSAGES); loadAdminTab('messages'); };
+          c.append(el('strong', '', `${m.name} (${m.phone}) — ${m.date}`), el('p', '', m.body), del);
+          admBody.appendChild(c);
+        });
+      }
+
+      else if (tab === 'backup') {
+        admBody.appendChild(el('h3', '', '💾 সম্পূর্ণ ডাটা ব্যাকআপ ডাউনলোড'));
+        const dlBtn = el('button', 'btn-primary', '📥 ব্যাকআপ JSON ডাউনলোড করুন');
+        dlBtn.onclick = () => {
+          const blob = new Blob([JSON.stringify({ SITE, PRODUCTS, ORDERS, MESSAGES }, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `islambd-backup-${Date.now()}.json`; a.click();
+        };
+        admBody.appendChild(dlBtn);
+      }
+    }
+  </script>
+</body>
+</html>
